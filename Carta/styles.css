@@ -1,0 +1,117 @@
+:root {
+  --fundo: #f6d6d6;
+  --texto: #7a0f12;
+  --carmesim: #d7263d;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(0,0,0,0.18);
+}
+
+/* Base */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body, #app { height: 100%; }
+body {
+  background: linear-gradient(180deg, var(--fundo) 0%, #ffdede 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  color: var(--texto);
+  cursor: pointer;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* Envelope inicial */
+.envelope {
+  width: 280px;
+  height: 180px;
+  background: #ffb3b3;
+  border-radius: var(--radius);
+  position: relative;
+  box-shadow: var(--shadow);
+  transition: transform 0.8s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 50%;
+  background: #ff7b7b;
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+  transform-origin: top;
+  transition: transform 0.8s ease;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.tap-text {
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+/* Carta */
+.card {
+  max-width: 500px;
+  width: 100%;
+  background: rgba(255,255,255,0.85);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  line-height: 1.6;
+  display: none;
+  position: relative;
+  animation: fadeIn 1s ease forwards;
+}
+
+.card.visible {
+  display: block;
+  animation: fadeIn 1s ease forwards;
+}
+
+.title {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.message {
+  font-size: 1rem;
+}
+
+.signature {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.hint {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.9rem;
+  color: rgba(122,15,18,0.85);
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Corações */
+.heart {
+  position: fixed;
+  font-size: 22px;
+  pointer-events: none;
+  transition: transform 1.2s, opacity 1.2s;
+  color: var(--carmesim);
+  text-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  z-index: 9999;
+}
